@@ -32,11 +32,13 @@ UCharacterDialogInfo* UCharacterDialogInfo::Create(UObject* outer,const FString&
 	return newInfo;
 }
 
+#if WITH_EDITOR
 void UCharacterDialogInfo::PostEditChangeProperty(struct FPropertyChangedEvent& PropertyChangedEvent)
 {
 	UpdateCharacterData();
 	UObject::PostEditChangeProperty(PropertyChangedEvent);
 }
+#endif
 
 TArray<FString> UCharacterDialogInfo::GetExpressionOptions()
 {	

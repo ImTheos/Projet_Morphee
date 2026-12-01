@@ -1,11 +1,11 @@
 ﻿#include "GameLogic/Dialogue/FlowGraph/Nodes/PlayDialog.h"
 
-#include "DetailCategoryBuilder.h"
 #include "MyCPPCharacter.h"
 #include "Internationalization/StringTableCore.h"
-#include "Internationalization/StringTableRegistry.h"
 #include "Kismet/GameplayStatics.h"
+#if WITH_EDITOR
 #include "UnrealEd.h"
+#endif
 
 UPlayDialog::UPlayDialog(const FObjectInitializer& ObjectInitializer)
 	: Super(ObjectInitializer)
@@ -27,30 +27,11 @@ void UPlayDialog::ExecuteInput(const FName& PinName)
 	}
 }
 
-void UPlayDialog::PostEditChangeProperty(FPropertyChangedEvent& PropertyChangedEvent)
-{
-	Super::PostEditChangeProperty(PropertyChangedEvent);
-	
-	GetLevelOptions();
-	
-	if (OldLevel != Level)
-	{
-		TryGetLines();
-		OldLevel = Level;
-	}
-	if (OldDialog != Dialog)
-	{
-		TryGetLines();
-		OldDialog = Dialog;
-	}
-}
-
 void UPlayDialog::EndDialog()
 {
 	PlayerCharacter->DialogManager->OnEndDialog.RemoveDynamic(this, &UPlayDialog::EndDialog);
 	TriggerFirstOutput(true);
 }
-
 
 TArray<FString> UPlayDialog::GetLevelOptions()
 {
@@ -202,6 +183,25 @@ void UPlayDialog::SetOtherCharacters()
 	}
 }
 
+#if WITH_EDITOR
+void UPlayDialog::PostEditChangeProperty(FPropertyChangedEvent& PropertyChangedEvent)
+{
+	Super::PostEditChangeProperty(PropertyChangedEvent);
+	
+	GetLevelOptions();
+	
+	if (OldLevel != Level)
+	{
+		TryGetLines();
+		OldLevel = Level;
+	}
+	if (OldDialog != Dialog)
+	{
+		TryGetLines();
+		OldDialog = Dialog;
+	}
+}
+
 EDataValidationResult UPlayDialog::ValidateNode()
 {
 	GetLevelOptions();
@@ -220,6 +220,7 @@ void UPlayDialog::Finish()
 	}
 	Super::Finish();
 }
+#endif
 
 FCharacterInfo::FCharacterInfo()
 {

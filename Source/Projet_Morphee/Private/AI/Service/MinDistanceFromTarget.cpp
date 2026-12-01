@@ -63,7 +63,7 @@ void UMinDistanceFromTarget::TickNode(UBehaviorTreeComponent& OwnerComp, uint8* 
 	
 	if (displayDistance)
 	{
-		const FString distanceDisplayMessage = FString::Printf(TEXT("%s : distance joueur =  L %.1f unités"), *aiCharacterActor->GetActorLabel(), pathLength);
+		const FString distanceDisplayMessage = FString::Printf(TEXT("%s : distance joueur =  L %.1f unités"), *GetNameSafe(aiCharacterActor), pathLength);
 		GEngine->AddOnScreenDebugMessage((uint64) aiCharacterActor->GetUniqueID(), 1.f, FColor::Yellow, distanceDisplayMessage);
 	}
 	
