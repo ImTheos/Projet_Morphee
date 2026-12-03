@@ -25,8 +25,6 @@ AMyCPPCharacter::AMyCPPCharacter()
 	PrimaryActorTick.bCanEverTick = true;
 
 	GetCapsuleComponent()->InitCapsuleSize(55.f, 90.f);
-
-//Capsule size
 	
 	GetMesh()->SetRelativeLocation(FVector(0.f, 0.f, -GetCapsuleComponent()->GetScaledCapsuleHalfHeight()));
 	GetMesh()->SetRelativeRotation(FRotator(0.f, -90.f, 0.f));
@@ -42,7 +40,6 @@ AMyCPPCharacter::AMyCPPCharacter()
 	DialogManager = CreateDefaultSubobject<UDialogManager>(TEXT("Dialog Manager"));
 }
 
-// Called when the game starts or when spawned
 void AMyCPPCharacter::BeginPlay()
 {
 	Super::BeginPlay();
@@ -55,7 +52,6 @@ void AMyCPPCharacter::BeginPlay()
 	DialogManager->PlayerCharacter = this;
 }
 
-// Called every frame
 void AMyCPPCharacter::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
@@ -85,10 +81,8 @@ void AMyCPPCharacter::Tick(float DeltaTime)
 	
 }
 
-// Called to bind functionality to input
 void AMyCPPCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
-
 }
 
