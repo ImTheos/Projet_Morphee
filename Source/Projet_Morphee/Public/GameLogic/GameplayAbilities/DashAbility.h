@@ -47,6 +47,6 @@ public:
 	float dashMaxDistance = 400.f;
 
 	// Collision profile used for wall and obstacle detection during dash
-	UPROPERTY(EditAnywhere)
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	FName dashTraceProfileName;
 };
