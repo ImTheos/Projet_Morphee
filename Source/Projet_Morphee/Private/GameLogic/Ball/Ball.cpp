@@ -261,10 +261,8 @@ void ABall::OnCollisionBlock(UPrimitiveComponent* hitComponent, AActor* hitActor
 void ABall::OnCollisionBeginOverlap(UPrimitiveComponent* overlappedComponent, AActor* hitActor, UPrimitiveComponent* otherComponent,
                                     int32 otherBodyIndex, bool fromSweep, const FHitResult& hitResult)
 {
-	/*
-	OnCollisionBeginOverlapBP(overlappedComponent, hitActor, otherComponent, otherBodyIndex, fromSweep, hitResult);
 	
-	ReleaseAttraction();
+	OnCollisionBeginOverlapBP(overlappedComponent, hitActor, otherComponent, otherBodyIndex, fromSweep, hitResult);
 	
 	if (!IsValid(ballEffectInstance))
 	{
@@ -289,12 +287,12 @@ void ABall::OnCollisionBeginOverlap(UPrimitiveComponent* overlappedComponent, AA
 	
 	if (otherActorClass->ImplementsInterface(UBallInteractable::StaticClass()))
 	{
-		IBallInteractable::Execute_OnCollideWithBall(hitActor, hitResult.ImpactPoint);
+		IBallInteractable::Execute_OnOverlapWithBall(hitActor, this, hitResult.ImpactPoint);
 	}
 	
 	ballEffectInstance->CollisionBeginOverlap(overlappedComponent, hitActor, otherComponent, 
 			otherBodyIndex, fromSweep, hitResult, isDamageable);
-			*/
+			
 }
 
 void ABall::SetBallEffect(const TSubclassOf<ABallEffect> newBallEffectClass, bool actualize)
