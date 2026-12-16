@@ -75,11 +75,13 @@ public:
 	UPROPERTY(EditAnywhere, Category="Character Info")
 	EPosition Position = EPosition::LEFT;
 
-	FLinearColor DebugColor = FLinearColor::White;	
+	FLinearColor DebugColor;	
 	
+#if WITH_EDITOR
 	virtual void PostEditChangeProperty(struct FPropertyChangedEvent& PropertyChangedEvent) override;
-	TSoftObjectPtr<UTexture2D> ResolvePortraitForCurrentExpression();
+#endif	
 	
+	TSoftObjectPtr<UTexture2D> ResolvePortraitForCurrentExpression();
 private:
 	FCharacterInfo* CharacterInfo;
 	TMap<FString,ECharacterExpression> MainExpressionOptions;
