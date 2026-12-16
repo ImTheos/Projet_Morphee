@@ -26,13 +26,14 @@ public:
 	UPROPERTY(EditAnywhere, EditFixedSize, meta = (ShowOnlyInnerProperties, EditFixedSize, EditFixedOrder))
 	TArray<UDialogueLine*> Lines;
 	
-	virtual void PostEditChangeProperty(FPropertyChangedEvent& PropertyChangedEvent) override;
-	
 	UFUNCTION()
 	void EndDialog();
 	
+#if WITH_EDITOR
 	virtual EDataValidationResult ValidateNode() override;
+	virtual void PostEditChangeProperty(FPropertyChangedEvent& PropertyChangedEvent) override;
 	virtual void Finish() override;
+#endif
 	 
 private:
 	UPROPERTY()
