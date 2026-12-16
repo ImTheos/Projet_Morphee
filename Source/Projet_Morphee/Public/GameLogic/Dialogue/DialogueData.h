@@ -75,7 +75,7 @@ public:
 	UPROPERTY(EditAnywhere, Category="Character Info")
 	EPosition Position = EPosition::LEFT;
 
-	FLinearColor DebugColor;	
+	FLinearColor DebugColor = FLinearColor::White;	
 	
 	virtual void PostEditChangeProperty(struct FPropertyChangedEvent& PropertyChangedEvent) override;
 	TSoftObjectPtr<UTexture2D> ResolvePortraitForCurrentExpression();

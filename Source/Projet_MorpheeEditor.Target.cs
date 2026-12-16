@@ -10,12 +10,7 @@ public class Projet_MorpheeEditorTarget : TargetRules
 		Type = TargetType.Editor;
 		DefaultBuildSettings = BuildSettingsVersion.V5;
 
-		ExtraModuleNames.AddRange( new string[] { "Projet_Morphee" } );
-		RegisterModulesCreatedByRider();
+		ExtraModuleNames.AddRange( new string[] { "Projet_Morphee", "Projet_Morphee_Editor" } );
 	}
 
-	private void RegisterModulesCreatedByRider()
-	{
-		ExtraModuleNames.AddRange(new string[] { "Projet_Morphee_Editor" });
-	}
 }
