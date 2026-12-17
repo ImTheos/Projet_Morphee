@@ -84,6 +84,9 @@ void UDialogManager::PlayLine(UDialogueLine* line)
 		return;
 	}
 	
+	if (line->Line.ToString() == FString("<MISSING STRING TABLE ENTRY>"))
+		TriggerLineEnd();
+	
 	skipButton->SetVisibility(ESlateVisibility::Hidden);
 	dialogUI->skipLogo->SetVisibility(ESlateVisibility::Hidden);
 	
